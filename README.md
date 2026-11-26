@@ -42,6 +42,9 @@ defaults write -g KeyRepeat -int 1 # default is 2 (30 ms)
 defaults write com.apple.finder AppleShowAllFiles -bool YES
 killall Finder
 
+# Enable Switcher on All Screens
+defaults write com.apple.dock appswitcher-all-displays -bool true && killall Dock
+
 # Disable unwanted animation
 
 # opening and closing windows and popovers
