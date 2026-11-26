@@ -42,7 +42,7 @@
     binding = { key = "O", mods = "Command|Shift" }  # label every match at once, press the letter to open
 
 [[hints.enabled]]
-    regex = "(WEB|BACK|MOB|DES|OPS|SMARK|TMARK|SEO)-[0-9]+"
+    regex = "[A-Z][A-Z0-9]+-[0-9]+"
     command = { program = "/bin/sh", args = ["-c", "exec ~/utils/open-linear \"$1\"", "sh"] }
     mouse = { enabled = true, mods = "Command|Shift" }
 

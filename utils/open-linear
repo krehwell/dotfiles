@@ -1,4 +1,8 @@
 #!/bin/bash
 # Open a Linear issue id (Cmd+Shift+click in alacritty) in the browser.
 id="${1#@}"
-[ -n "$id" ] && open "https://linear.app/knowt/issue/${id}"
+case "$id" in
+    KRE-*) workspace=krehwell ;;
+    *) workspace=knowt ;;
+esac
+[ -n "$id" ] && open "https://linear.app/$workspace/issue/$id"
