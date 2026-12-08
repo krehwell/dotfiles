@@ -13,6 +13,7 @@
 !/.config/herdr
 /.config/herdr/*
 !/.config/herdr/config.toml
+!/.config/rex
 !/.vim
 /.vim/*
 !/.vim/.gitkeep
