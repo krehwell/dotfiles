@@ -2,7 +2,7 @@ return {
     "saghen/blink.cmp",
     event = "BufReadPre",
     version = "*",
-    dependencies = { "joelazar/blink-calc", "windwp/nvim-ts-autotag", "windwp/nvim-autopairs" },
+    dependencies = { "windwp/nvim-ts-autotag", "windwp/nvim-autopairs" },
 
     config = function(_, opts)
         local capabilities = require("blink.cmp").get_lsp_capabilities(nil, true)
@@ -20,8 +20,7 @@ return {
         fuzzy = { implementation = "rust" },
 
         sources = {
-            default = { "lsp", "path", "buffer", "calc" },
-            providers = { calc = { name = "Calc", module = "blink-calc" } },
+            default = { "lsp", "path", "buffer" },
         },
 
         signature = { enabled = true },

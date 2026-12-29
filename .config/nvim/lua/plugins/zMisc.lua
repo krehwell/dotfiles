@@ -33,17 +33,6 @@ return {
         },
     },
     {
-        "justinmk/vim-gtfo",
-        keys = { { "gof", desc = "Go to folder" }, { "got", desc = "Go to terminal" } },
-    },
-    {
-        "isomoar/vim-css-to-inline",
-        keys = {
-            { "tis", desc = "Transform to inline styles" },
-            { "fis", desc = "Transform from inline styles to css" },
-        },
-    },
-    {
         "tpope/vim-surround",
         keys = {
             { "cs", "<Plug>VSurround", desc = "Change surround", mode = "n" },
