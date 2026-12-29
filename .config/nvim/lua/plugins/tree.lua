@@ -62,7 +62,6 @@ return {
     ---@module 'oil'
     ---@type oil.SetupOpts
     opts = {
-        default_file_explorer = true,
         lsp_file_methods = { enabled = true, timeout_ms = 10000, autosave_changes = true },
 
         watch_for_changes = true,

@@ -9,7 +9,6 @@ vim.opt.textwidth = 120
 vim.opt.cursorline = true
 
 -- HIDDEN FILE RELATED CONFIG
-vim.opt.backup = false
 vim.opt.writebackup = false
 vim.opt.swapfile = false
 vim.opt.undofile = true
@@ -19,8 +18,6 @@ vim.cmd("packadd nvim.undotree")
 -- WINDOW BEHAVIOR
 vim.opt.splitright = true
 vim.opt.splitbelow = true
-vim.opt.eadirection = "both"
-vim.opt.equalalways = true
 vim.opt.title = true
 vim.opt.winborder = "rounded"
 require("vim._core.ui2").enable()

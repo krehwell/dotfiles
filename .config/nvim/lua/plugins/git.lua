@@ -29,17 +29,8 @@ return {
             desc = "Git: toggle status",
         },
         { "dv", ":Gvdiffsplit!<CR>", desc = "Git: open 3-way merge diff" },
-        {
-            "gp",
-            function() vim.cmd("Gitsigns preview_hunk") end,
-            desc = "Git: preview hunk",
-            silent = true,
-        },
-        {
-            "gu",
-            function() vim.cmd("Gitsigns reset_hunk") end,
-            desc = "Git: reset current lines change",
-        },
+        { "gp", "<cmd>Gitsigns preview_hunk<CR>", desc = "Git: preview hunk" },
+        { "gu", "<cmd>Gitsigns reset_hunk<CR>", desc = "Git: reset current lines change" },
         {
             "]c",
             function()
@@ -73,18 +64,12 @@ return {
             changedelete = { text = "_" },
             untracked = { text = "┆" },
         },
-        signcolumn = true,
         numhl = true,
         attach_to_untracked = true,
 
-        watch_gitdir = { interval = 1000, follow_files = true },
-
         current_line_blame = true,
         current_line_blame_opts = {
-            virt_text = true,
-            virt_text_pos = "eol", -- 'eol' | 'overlay' | 'right_align'
             delay = 650,
-            ignore_whitespace = false,
             virt_text_priority = 1000,
         },
     },

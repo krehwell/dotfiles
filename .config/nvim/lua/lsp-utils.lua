@@ -18,14 +18,11 @@ local on_attach = function(bufnr, client)
         vim.keymap.set("n", m[1], function() require("fzf-lua")[m[2]](m[3]) end, opts)
     end
 
-    vim.keymap.set("n", "grn", function() vim.lsp.buf.rename() end, opts)
     vim.keymap.set("n", "ge", function() vim.diagnostic.open_float(nil, { focus = false, scope = "cursor" }) end, opts)
 
-    -- DIAGNOSTIC JUMPS
+    -- ERROR JUMPS (grn, [d and ]d are nvim defaults)
     local err = vim.diagnostic.severity.ERROR
     local diag_jumps = {
-        { "[d", { count = -1 }, "Previous diagnostic" },
-        { "]d", { count = 1 }, "Next diagnostic" },
         { "[e", { count = -1, severity = err }, "Previous error" },
         { "]e", { count = 1, severity = err }, "Next error" },
     }
@@ -38,17 +35,11 @@ local deno_root = function(bufnr) return vim.fs.root(bufnr, { "deno.json", "deno
 
 local diagnostic_config = {
     virtual_text = true,
-    update_in_insert = false,
     signs = false,
-    underline = true,
     severity_sort = true,
     float = {
-        focusable = true,
         source = "always",
-        show_header = true,
         header = "",
-        border = "rounded",
-        style = "minimal",
         prefix = "",
     },
 }
