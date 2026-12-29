@@ -24,7 +24,11 @@ if status is-interactive
         end
     end
     alias reset='command reset; paint'
-    test -e $theme_link; and paint; or base24-neovim
+    if test -e $theme_link
+        paint
+    else
+        base24-neovim
+    end
 
     alias :q='exit'
     alias sex='bash -c \'(open . || explorer.exe . || nautilus .) &\''
