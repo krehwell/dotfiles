@@ -1,7 +1,7 @@
 -- No-distraction colorscheme: strips syntax colors, keeps structure visible.
 -- Uses the active tinted-shell palette (see lua/tinted.lua) for bg/cursorline/
 -- winbar/comments, but every syntax token is flattened to `fg`. Comments stay
--- the one distinguishable token. For the colored variant, see `base24`.
+-- the one distinguishable token.
 -- Requires Neovim 0.12+
 
 vim.cmd.highlight("clear")
@@ -48,7 +48,7 @@ local groups = {
     TabLineFill = { link = "Conceal" },
     WinSeparator = { link = "Conceal" },
 
-    -- Snacks picker: mirror fzf-lua's look (see base24.lua). fzf-lua renders
+    -- Snacks picker: mirror fzf-lua's look. fzf-lua renders
     -- matches as reverse video (winopts.treesitter fzf_colors hl=-1:reverse),
     -- not via Special, so the match group must be reverse too.
     SnacksPickerDir = { fg = comment },

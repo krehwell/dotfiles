@@ -1,4 +1,4 @@
--- Shared palette loader for the base24 / no-distraction colorschemes.
+-- Shared palette loader for the no-distraction colorscheme.
 -- Reads the active tinted-shell theme (the symlink tinted-shell keeps at
 -- ~/.config/tinted-shell/base16_shell_theme, via BASE16_CONFIG_PATH set in
 -- config.fish) and maps its ANSI colorNN
