@@ -16,6 +16,15 @@ local function oil_copy_relative_dir()
     vim.notify("Copied relative dir: " .. relative)
 end
 
+-- clear the search highlight first, close oil when there is none
+local function oil_escape()
+    if vim.v.hlsearch == 1 and (vim.fn.searchcount().total or 0) > 0 then
+        vim.cmd("noh")
+    else
+        require("oil").close()
+    end
+end
+
 -- toggle extra file detail columns
 local function oil_toggle_detail()
     detail = not detail
@@ -61,6 +70,8 @@ return {
         keymaps = {
             ["<C-h>"] = { "actions.parent" },
             ["<C-l>"] = { "actions.select" },
+            ["<Esc>"] = { oil_escape, mode = "n" },
+            ["<C-[>"] = { oil_escape, mode = "n" },
             ["<C-c>"] = false,
             ["<C-p>"] = false,
             ["y%"] = oil_copy_relative_dir,
