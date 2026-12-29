@@ -1,8 +1,7 @@
 #!/bin/bash
 # Open a Linear issue id in the browser.
+# ~/.config/linear-workspaces (private, not in this repo) has one "TEAM workspace" per line, the rest is knowt.
 id="${1#@}"
-case "$id" in
-    KRE-*) workspace=krehwell ;;
-    *) workspace=knowt ;;
-esac
-[ -n "$id" ] && open "https://linear.app/$workspace/issue/$id"
+[ -n "$id" ] || exit
+workspace=$(awk -v team="${id%%-*}" '$1 == team { print $2 }' ~/.config/linear-workspaces 2>/dev/null)
+open "https://linear.app/${workspace:-knowt}/issue/$id"
