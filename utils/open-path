@@ -1,0 +1,58 @@
+#!/bin/bash
+# Open a selected "path" or "path:line" in nvim (called by ~/.config/rex/links.lua).
+# Directories and binary files (images, pdf, ...) go to Finder/their app via `open` instead.
+# A selection fires on every copy, so only real files open.
+export PATH="/opt/homebrew/bin:$PATH"
+
+clicked="${1#@}"
+try() {
+    query="$2"
+    file="${query%%:[0-9]*}"
+    line="${query#"$file"}"
+    line="${line#:}"
+    case "$line" in *[!0-9]*) return 1 ;; esac
+    file="${file/#\~/$HOME}"
+    [ "${file:0:1}" = / ] || file="$1/$file"
+    [ -e "$file" ] || return
+    if [ -d "$file" ] || { [ -s "$file" ] && [ "$(file -b --mime-encoding "$file")" = binary ]; }; then exec open "$file"; fi
+    found=1
+}
+resolve() {
+    local cand
+    while read -r cand; do try "$1" "$cand" && return; done < <(wrapped "$2")
+    try "$1" "$clicked"
+}
+# a path cut by a line wrap: glue on the piece from the line below or above
+wrapped() {
+    awk -v f="$clicked" '
+        { L[NR] = $0 }
+        END {
+            P = "A-Za-z0-9_.@/:~-"
+            for (i = 1; i <= NR; i++) {
+                at = index(L[i], f); if (!at) continue
+                before = substr(L[i], 1, at - 1); after = substr(L[i], at + length(f))
+                match(after, "^[" P "]*"); rest = substr(after, RLENGTH + 1)
+                if (rest !~ "[" P "]" && i < NR) {
+                    next_line = L[i + 1]; sub("^[^" P "]*", "", next_line)
+                    if (match(next_line, "^[" P "]+")) print f substr(after, 1, length(after) - length(rest)) substr(next_line, 1, RLENGTH)
+                }
+                match(before, "[" P "]*$"); lead = substr(before, 1, RSTART - 1)
+                if (lead !~ "[" P "]" && i > 1) {
+                    prev = L[i - 1]; sub("[^" P "]*$", "", prev)
+                    if (match(prev, "[" P "]+$")) print substr(prev, RSTART) substr(before, length(lead) + 1) f
+                }
+            }
+        }' <<<"$1"
+}
+
+resolve "$REX_LINK_CWD" "$(rex capture -b "$REX_LINK_BLOCK" | tail -n 300)"
+[ -n "${found:-}" ] || exit
+pane=$(awk -F '\t' -v file="$file" 'index(file, $2 "/") == 1 { print $1; exit }' <<<"${REX_LINK_EDITORS:-}")
+if [ -n "$pane" ]; then
+    rex send -b "$pane" $'\e'":tab drop${line:+ +$line} $file"
+else
+    pane=$(rex window new vi -s "$REX_LINK_BLOCK" -c "$REX_LINK_CWD" --json | jq -r '.block_ids[0]')
+    rex send -b "$pane" "nvim${line:+ +$line} $file"
+fi
+rex send-key -b "$pane" enter
+rex focus "$pane"

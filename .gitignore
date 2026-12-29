@@ -2,17 +2,12 @@
 /*
 !/.gitignore
 !/README.md
-!/.tmux.conf
 !/utils
 !/.config
 /.config/*
-!/.config/alacritty
 !/.config/fish
 !/.config/nvim
 !/.config/tinted-shell
-!/.config/herdr
-/.config/herdr/*
-!/.config/herdr/config.toml
 !/.config/rex
 !/.vim
 /.vim/*

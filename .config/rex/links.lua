@@ -50,7 +50,7 @@ local function opened(ctx, ev)
     if text:find("/") or text:match("%.%w+") then
         env.REX_LINK_BLOCK = ctx.block_id
         env.REX_LINK_EDITORS = editors()
-        run("tmux/tmux-smart-edit", text)
+        run("open-path", text)
     end
 end
 

@@ -4,7 +4,7 @@ if status is-interactive
 
     if test -f "$HOME/.config/tinted-shell/profile_helper.fish"
         set -g BASE16_CONFIG_PATH "$HOME/.config/tinted-shell"
-        set -g BASE16_THEME_DEFAULT "base24-opencode-material"
+        set -g BASE16_THEME_DEFAULT "base24-neovim"
         source "$HOME/.config/tinted-shell/profile_helper.fish"
     end
 
@@ -14,7 +14,6 @@ if status is-interactive
     alias rm='rmtrash'
 
     set fish_cursor_insert block
-    set -gx CLAUDE_CODE_TMUX_TRUECOLOR 1
 end
 
 fish_add_path -g $HOME/.local/bin /opt/homebrew/bin $HOME/go/bin $HOME/.cargo/bin $HOME/utils
