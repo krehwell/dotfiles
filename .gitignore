@@ -9,9 +9,6 @@
 !/.config/nvim
 !/.config/tinted-shell
 !/.config/rex
-!/.vim
-/.vim/*
-!/.vim/.gitkeep
 **/.DS_Store
 # runtime state written by tinted-shell / lua_ls
 /.config/tinted-shell/base16_shell_theme

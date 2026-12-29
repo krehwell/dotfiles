@@ -23,21 +23,6 @@ end, { expr = true, desc = "Smart zero: toggle between ^ and 0" })
 vim.keymap.set("v", "<C-c>", '"+y')
 vim.keymap.set("n", "<leader>u", require("undotree").open)
 
------ SESSION BUFFER CONTROLLER
-local session_file = function() -- ~/.vim/<current dir name>.vim
-    return "~/.vim/" .. vim.fn.fnamemodify(vim.fn.getcwd(), ":t") .. ".vim"
-end
-
-local ask_save_session = function()
-    vim.api.nvim_input(":wa<CR>")
-    vim.api.nvim_input(":mksession! " .. session_file() .. "<left><left><left><left>")
-end
-
-local ask_load_session = function() vim.api.nvim_input(":source " .. session_file() .. "<left><left><left><left>") end
-
-vim.keymap.set("n", "<leader><C-o>", ask_load_session)
-vim.keymap.set("n", "<leader><C-s>", ask_save_session)
-
 ----- CD TO CURRENT BUFFER's DIR | lcd -> for cding the current buffer only to the current dir
 vim.keymap.set("n", "<leader><CR>", ":cd %:p:h<CR>")
 vim.keymap.set("n", "<leader><S-CR>", ":lcd %:p:h<CR>")
