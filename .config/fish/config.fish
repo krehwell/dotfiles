@@ -34,6 +34,7 @@ if status is-interactive
     alias sex='bash -c \'(open . || explorer.exe . || nautilus .) &\''
     alias vim=nvim
     alias rm='rmtrash'
+    alias cc='CLAUDE_CONFIG_DIR=$HOME/.claude-personal claude'
 
     set fish_cursor_insert block
 end
