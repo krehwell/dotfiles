@@ -22,6 +22,7 @@ rex.bind(leader("n"), "client.tab.next")
 rex.bind(leader("p"), "client.tab.previous")
 rex.bind(leader("x"), "client.close")
 rex.bind(leader("6"), "client.navigate.back")
+rex.bind(leader("ctrl+6"), "client.navigate.back")
 rex.bind(leader("shift+6"), "client.navigate.back") -- ^
 
 -- Panes (Note: Rex uses unshifted key names like shift+5 for %)
