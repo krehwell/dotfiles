@@ -68,78 +68,13 @@ local groups = {
     IlluminatedWordWrite = { bg = illuminate },
 }
 
--- Every syntax token (vim builtin + treesitter) flattened to fg — no color.
-local flat = {
-    "Module",
-    "Constant",
-    "String",
-    "Character",
-    "Number",
-    "Boolean",
-    "Float",
-    "Operator",
-    "Identifier",
-    "Function",
-    "Label",
-    "Keyword",
-    "Exception",
-    "PreProc",
-    "Include",
-    "Define",
-    "Macro",
-    "Type",
-    "StorageClass",
-    "Structure",
-    "Typedef",
-    "Special",
-    "Delimiter",
-    "Statement",
-    "Conditional",
-    "Repeat",
-    "@annotation",
-    "@attribute",
-    "@boolean",
-    "@character",
-    "@constructor",
-    "@constant",
-    "@constant.builtin",
-    "@constant.macro",
-    "@exception",
-    "@variable.member",
-    "@number.float",
-    "@function",
-    "@function.macro",
-    "@function.builtin",
-    "@function.method",
-    "@keyword",
-    "@keyword.function",
-    "@keyword.operator",
-    "@label",
-    "@module",
-    "@number",
-    "@operator",
-    "@variable.parameter",
-    "@property",
-    "@punctuation.bracket",
-    "@punctuation.special",
-    "@punctuation.delimiter",
-    "@string",
-    "@string.special.symbol",
-    "@string.escape",
-    "@tag",
-    "@tag.delimiter",
-    "@markup",
-    "@markup.heading",
-    "@markup.raw",
-    "@type",
-    "@type.builtin",
-    "@variable",
-    "@variable.builtin",
-}
-
-for _, g in ipairs(flat) do
+-- Every syntax token flattened to fg, no color. Treesitter groups link to these.
+local flat = "Constant String Character Number Boolean Float Operator Identifier Function Label Keyword Exception PreProc "
+    .. "Include Define Macro Type StorageClass Structure Typedef Special Delimiter Statement Conditional Repeat"
+for g in flat:gmatch("%S+") do
     groups[g] = { fg = fg }
 end
+groups["@markup.heading"] = { fg = fg }
 
 for group, opts in pairs(groups) do
     vim.api.nvim_set_hl(0, group, opts)
