@@ -14,54 +14,54 @@ local function jump(key, direction)
 end
 
 return {
-    "lewis6991/gitsigns.nvim",
-    event = "BufReadPre",
-    dependencies = {
-        { "tpope/vim-fugitive" },
-        { "tpope/vim-rhubarb" },
-        {
-            "esmuellert/codediff.nvim",
-            cmd = "CodeDiff",
-            opts = {
-                explorer = { position = "bottom", focus_on_select = true, initial_focus = "modified" },
-                history = { initial_focus = "modified", focus_on_select = true },
+    { "tpope/vim-fugitive", event = "VeryLazy", cmd = { "G", "Git" } },
+    { "tpope/vim-rhubarb", event = "VeryLazy" },
+    {
+        "esmuellert/codediff.nvim",
+        cmd = "CodeDiff",
+        opts = {
+            explorer = { position = "bottom", focus_on_select = true, initial_focus = "modified" },
+            history = { initial_focus = "modified", focus_on_select = true },
+        },
+    },
+    {
+        "lewis6991/gitsigns.nvim",
+        event = "VeryLazy",
+
+        keys = {
+            {
+                "gs",
+                function()
+                    vim.cmd("Git")
+                    vim.cmd("resize " .. math.floor(vim.o.lines * 0.25))
+                    vim.cmd.normal({ "5j" })
+                end,
+                desc = "Git: toggle status",
             },
+            { "dv", ":Gvdiffsplit!<CR>", desc = "Git: open 3-way merge diff" },
+            { "gp", "<cmd>Gitsigns preview_hunk<CR>", desc = "Git: preview hunk" },
+            { "gu", "<cmd>Gitsigns reset_hunk<CR>", desc = "Git: reset current lines change" },
+            { "]c", jump("]c", "next"), desc = "Git: jump to next line change" },
+            { "[c", jump("[c", "prev"), desc = "Git: jump to prev line change" },
         },
-    },
 
-    keys = {
-        {
-            "gs",
-            function()
-                vim.cmd("Git")
-                vim.cmd("resize " .. math.floor(vim.o.lines * 0.25))
-                vim.cmd.normal({ "5j" })
-            end,
-            desc = "Git: toggle status",
-        },
-        { "dv", ":Gvdiffsplit!<CR>", desc = "Git: open 3-way merge diff" },
-        { "gp", "<cmd>Gitsigns preview_hunk<CR>", desc = "Git: preview hunk" },
-        { "gu", "<cmd>Gitsigns reset_hunk<CR>", desc = "Git: reset current lines change" },
-        { "]c", jump("]c", "next"), desc = "Git: jump to next line change" },
-        { "[c", jump("[c", "prev"), desc = "Git: jump to prev line change" },
-    },
+        opts = {
+            signs = {
+                add = { text = "+" },
+                change = { text = "~" },
+                delete = { text = "_" },
+                topdelete = { text = "‾" },
+                changedelete = { text = "_" },
+                untracked = { text = "┆" },
+            },
+            numhl = true,
+            attach_to_untracked = true,
 
-    opts = {
-        signs = {
-            add = { text = "+" },
-            change = { text = "~" },
-            delete = { text = "_" },
-            topdelete = { text = "‾" },
-            changedelete = { text = "_" },
-            untracked = { text = "┆" },
-        },
-        numhl = true,
-        attach_to_untracked = true,
-
-        current_line_blame = true,
-        current_line_blame_opts = {
-            delay = 650,
-            virt_text_priority = 1000,
+            current_line_blame = true,
+            current_line_blame_opts = {
+                delay = 650,
+                virt_text_priority = 1000,
+            },
         },
     },
 }

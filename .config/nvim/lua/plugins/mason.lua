@@ -2,6 +2,7 @@ return {
     "williamboman/mason.nvim",
     cmd = { "Mason" },
     dependencies = {
+        { "saghen/blink.cmp" }, -- sets the LSP capabilities, so it goes first
         { "RRethy/vim-illuminate" },
         { "WhoIsSethDaniel/mason-tool-installer.nvim" },
     },
@@ -28,6 +29,7 @@ return {
         local servers = vim.iter(vim.api.nvim_get_runtime_file("lsp/*.lua", true))
             :map(function(file) return vim.fn.fnamemodify(file, ":t:r") end)
             :totable()
+        vim.lsp.log.set_level("OFF") -- servers print to stderr all day, the log grew to 270 MB
         vim.lsp.enable(servers)
 
         vim.api.nvim_create_autocmd("LspAttach", {

@@ -2,6 +2,7 @@ return {
     -- LSP HELPER RELATED
     {
         "axelvc/template-string.nvim",
+        ft = { "html", "typescriptreact", "javascriptreact", "typescript", "javascript" },
         config = function()
             require("template-string").setup({
                 filetypes = { "html", "typescriptreact", "javascriptreact", "typescript", "javascript" },

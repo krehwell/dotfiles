@@ -21,7 +21,7 @@ vim.keymap.set({ "n", "v" }, "0", function()
     end
 end, { expr = true, desc = "Smart zero: toggle between ^ and 0" })
 vim.keymap.set("v", "<C-c>", '"+y')
-vim.keymap.set("n", "<leader>u", require("undotree").open)
+vim.keymap.set("n", "<leader>u", function() require("undotree").open() end)
 
 ----- SESSION BUFFER CONTROLLER
 local session_file = function() -- ~/.vim/<current dir name>.vim

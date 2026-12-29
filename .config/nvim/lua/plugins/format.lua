@@ -1,5 +1,8 @@
 return {
     "stevearc/conform.nvim",
+    keys = {
+        { "gq", function() require("conform").format({ lsp_fallback = true, async = false }) end, desc = "Format" },
+    },
     config = function()
         local conform = require("conform")
 
@@ -21,7 +24,5 @@ return {
 
             format_on_save = false, -- { lsp_format = "fallback", timeout_ms = 500, },
         })
-
-        vim.keymap.set("n", "gq", function() conform.format({ lsp_fallback = true, async = false }) end)
     end,
 }

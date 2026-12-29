@@ -1,6 +1,6 @@
 return {
     "saghen/blink.cmp",
-    event = "BufReadPre",
+    event = "VeryLazy",
     version = "*",
     dependencies = { "windwp/nvim-ts-autotag", "windwp/nvim-autopairs" },
 
