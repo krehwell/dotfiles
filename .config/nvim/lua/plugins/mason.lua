@@ -12,13 +12,8 @@ return {
             ensure_installed = {
                 -- LSPs
                 "biome",
-                "css-lsp",
-                "css-variables-language-server",
-                "cssmodules-language-server",
                 "deno",
                 "gopls",
-                "html-lsp",
-                "json-lsp",
                 "lua-language-server",
                 "tailwindcss-language-server",
                 "tsc",

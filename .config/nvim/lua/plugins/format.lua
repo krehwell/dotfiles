@@ -16,7 +16,7 @@ return {
                 typescript = ts_formatter,
                 javascriptreact = ts_formatter,
                 typescriptreact = ts_formatter,
-                go = { "goimports_reviser", "goimports", "golines" },
+                go = { "goimports", "golines" },
             },
 
             format_on_save = false, -- { lsp_format = "fallback", timeout_ms = 500, },
