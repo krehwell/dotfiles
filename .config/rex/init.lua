@@ -21,7 +21,7 @@ rex.bind(leader("c"), "client.tab.new")
 rex.bind(leader("n"), "client.tab.next")
 rex.bind(leader("p"), "client.tab.previous")
 rex.bind(leader("x"), "client.close")
-rex.bind(leader("l"), "client.navigate.back")
+rex.bind(leader(";"), "client.navigate.back")
 
 -- Panes (Note: Rex uses unshifted key names like shift+5 for %)
 rex.bind(leader("shift+5"), "pane.split", { direction = "right" }) -- %
