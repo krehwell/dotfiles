@@ -13,9 +13,8 @@
 /.vim/*
 !/.vim/.gitkeep
 **/.DS_Store
-# runtime state written by tinted-shell / lua_ls
+# runtime state written by config.fish / lua_ls
 /.config/tinted-shell/base16_shell_theme
-/.config/tinted-shell/theme_name
 /.config/nvim/.luarc.json
 
 # Local Netlify folder
