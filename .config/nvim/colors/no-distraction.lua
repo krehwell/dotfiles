@@ -1,7 +1,6 @@
 -- No-distraction colorscheme: strips syntax colors, keeps structure visible.
--- Uses the active tinted-shell palette (see lua/tinted.lua) for bg/cursorline/
--- winbar/comments, but every syntax token is flattened to `fg`. Comments stay
--- the one distinguishable token.
+-- Background, cursorline, winbar and comments follow the terminal theme, every syntax
+-- token is flattened to `fg`. Comments stay the one distinguishable token.
 -- Requires Neovim 0.12+
 
 vim.cmd.highlight("clear")
@@ -9,17 +8,36 @@ if vim.fn.exists("syntax_on") then vim.cmd.syntax("reset") end
 vim.o.termguicolors = true
 vim.g.colors_name = "no-distraction"
 
-local tinted = require("tinted")
-local p = tinted.load()
+-- "#rrggbb" per color slot of the active terminal theme (the symlink config.fish switches),
+-- default-dark for the slots used below when there is none.
+local c = { [0] = "#181818", [7] = "#d8d8d8", [8] = "#585858", [18] = "#282828", [19] = "#383838", [20] = "#b8b8b8" }
+local theme = vim.fn.expand("~/.config/tinted-shell/base16_shell_theme")
+if vim.fn.filereadable(theme) == 1 then
+    for line in io.lines(theme) do
+        local n, r, g, b = line:match('^color(%d+)="(%x%x)/(%x%x)/(%x%x)"')
+        if n then c[tonumber(n)] = "#" .. r .. g .. b end
+    end
+    for i = 0, 15 do
+        vim.g["terminal_color_" .. i] = c[i]
+    end
+end
 
-local fg = p.base05
-local comment = p.base04 -- guide says base03, but that's too dim to read
-local dim = p.base03 -- borders, invisibles
-local bg = p.base00
-local bar = tinted.darken(bg, 0.6) -- winbar bg, darker than the editor bg
-local illuminate = tinted.mix(p.base01, p.base02, 0.5) -- above cursorline, below Visual
+-- f = 0 gives a, f = 1 gives b
+local function mix(a, b, f)
+    local out = "#"
+    for i = 2, 6, 2 do
+        local x, y = tonumber(a:sub(i, i + 1), 16), tonumber(b:sub(i, i + 1), 16)
+        out = out .. ("%02x"):format(math.floor(x + (y - x) * f + 0.5))
+    end
+    return out
+end
 
-tinted.terminal_colors(p)
+local bg, fg = c[0], c[7]
+local comment = c[20] -- base03 is too dim to read
+local dim = c[8] -- borders, invisibles
+local cursorline, visual = c[18], c[19]
+local bar = mix(bg, "#000000", 0.4) -- winbar bg, darker than the editor bg
+local illuminate = mix(cursorline, visual, 0.5) -- above cursorline, below Visual
 
 ---@type table<string, vim.api.keyset.highlight>
 local groups = {
@@ -29,10 +47,10 @@ local groups = {
     FloatBorder = { fg = dim },
 
     -- Cursorline: base01 (line-highlight slot) — subtle in both dark & light.
-    CursorLine = { bg = p.base01 },
+    CursorLine = { bg = cursorline },
     CursorColumn = { link = "CursorLine" },
     CursorLineNr = { fg = fg },
-    Visual = { bg = p.base02 },
+    Visual = { bg = visual },
 
     -- Winbar / dropbar: bar bg darker than the editor background.
     WinBar = { fg = fg, bg = bar },

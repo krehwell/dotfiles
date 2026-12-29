@@ -2,6 +2,17 @@ vim.opt.diffopt = vim.opt.diffopt + "vertical"
 
 vim.env.GIT_OPTIONAL_LOCKS = "0"
 
+-- vim's own ]c / [c in a diff, gitsigns everywhere else
+local function jump(key, direction)
+    return function()
+        if vim.wo.diff then
+            vim.cmd.normal({ key, bang = true })
+        else
+            require("gitsigns").nav_hunk(direction, { target = "all" })
+        end
+    end
+end
+
 return {
     "lewis6991/gitsigns.nvim",
     event = "BufReadPre",
@@ -31,28 +42,8 @@ return {
         { "dv", ":Gvdiffsplit!<CR>", desc = "Git: open 3-way merge diff" },
         { "gp", "<cmd>Gitsigns preview_hunk<CR>", desc = "Git: preview hunk" },
         { "gu", "<cmd>Gitsigns reset_hunk<CR>", desc = "Git: reset current lines change" },
-        {
-            "]c",
-            function()
-                if vim.wo.diff then
-                    vim.cmd.normal({ "]c", bang = true })
-                else
-                    require("gitsigns").nav_hunk("next", { target = "all" })
-                end
-            end,
-            desc = "Git: jump to next line change",
-        },
-        {
-            "[c",
-            function()
-                if vim.wo.diff then
-                    vim.cmd.normal({ "[c", bang = true })
-                else
-                    require("gitsigns").nav_hunk("prev", { target = "all" })
-                end
-            end,
-            desc = "Git: jump to prev line change",
-        },
+        { "]c", jump("]c", "next"), desc = "Git: jump to next line change" },
+        { "[c", jump("[c", "prev"), desc = "Git: jump to prev line change" },
     },
 
     opts = {

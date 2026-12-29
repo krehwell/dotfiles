@@ -2,19 +2,9 @@ local detail = false
 
 function _G.get_oil_winbar()
     local dir = require("oil").get_current_dir()
-    if dir then
-        local root = vim.fn.getcwd()
-        local relative_path = vim.fn.fnamemodify(dir, ":p"):sub(#root + 2)
-
-        if relative_path == "" then
-            return vim.fn.fnamemodify(root, ":~")
-        else
-            return relative_path
-        end
-    else
-        -- If there is no current directory (e.g. over ssh), just show the buffer name
-        return vim.api.nvim_buf_get_name(0)
-    end
+    if not dir then return vim.api.nvim_buf_get_name(0) end -- e.g. over ssh
+    local cwd = vim.fn.getcwd()
+    return dir == cwd .. "/" and vim.fn.fnamemodify(cwd, ":~") or vim.fn.fnamemodify(dir, ":~:.")
 end
 
 -- copy current oil dir as "@<relative path>"
@@ -29,11 +19,7 @@ end
 -- toggle extra file detail columns
 local function oil_toggle_detail()
     detail = not detail
-    if detail then
-        require("oil").set_columns({ "icon", "permissions", "size", "mtime" })
-    else
-        require("oil").set_columns({ "icon" })
-    end
+    require("oil").set_columns(detail and { "icon", "permissions", "size", "mtime" } or { "icon" })
 end
 
 -- open oil, step one entry in `motion` ("j"/"k"), then open that file

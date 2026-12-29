@@ -59,28 +59,13 @@ function! TabLabel(n)
 endfunction
 
 
-" ----- DELETE BUFFER EXCEPT THE ONEs OPENED ON WINDOWS OR TABS -----
+" ----- WIPE HIDDEN, SAVED BUFFERS (keeps the alternate one)
 function! WipeoutInactiveBufs()
-    " Get the buffer number of the alternate file in the current window
-    let l:alternate_buf = bufnr('#')
-    
-    " Filter for buffers that are:
-    " 1. Hidden (not visible in any window)
-    " 2. Not modified (unsaved changes)
-    " 3. Not the current alternate file
-    let l:inactive_bufs = filter(getbufinfo(), {idx, val -> 
-        \ val.hidden && 
-        \ !val.changed && 
-        \ val.bufnr != l:alternate_buf
-        \ })
-    
-    let l:nWipeouts = 0
-    for l:buf in l:inactive_bufs
+    let l:bufs = filter(getbufinfo(), {_, b -> b.hidden && !b.changed && b.bufnr != bufnr('#')})
+    for l:buf in l:bufs
         execute 'bwipeout' l:buf.bufnr
-        let l:nWipeouts += 1
     endfor
-
-    echomsg l:nWipeouts . ' buffer(s) wiped out (preserved alternate)'
+    echomsg len(l:bufs) . ' buffer(s) wiped out (preserved alternate)'
 endfunction
 command! -nargs=0 LsWipeInactive :call WipeoutInactiveBufs()
 
